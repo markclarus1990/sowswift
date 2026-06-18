@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { signOut } from "@/lib/auth/actions";
 
 export default function DashboardLayout({
   children,
@@ -16,13 +17,13 @@ export default function DashboardLayout({
 
         <nav className="flex flex-1 flex-col gap-1 p-3">
           <Link
-            href="/projects"
+            href="/proposals"
             className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
-            Projects
+            Proposals
           </Link>
           <Link
-            href="/projects"
+            href="/proposals"
             className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             Settings
@@ -30,12 +31,14 @@ export default function DashboardLayout({
         </nav>
 
         <div className="border-t p-3">
-          <Link
-            href="/"
-            className="flex w-full items-center rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          >
-            Sign Out
-          </Link>
+          <form action={signOut}>
+            <button
+              type="submit"
+              className="flex w-full items-center rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              Sign Out
+            </button>
+          </form>
         </div>
       </aside>
 

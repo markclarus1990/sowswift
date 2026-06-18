@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/button";
 export default async function PreviewPage({
   params,
 }: {
-  params: Promise<{ projectId: string }>;
+  params: Promise<{ id: string }>;
 }) {
-  const { projectId } = await params;
+  const { id } = await params;
 
   return (
     <div className="flex h-full flex-col">
@@ -15,7 +15,7 @@ export default async function PreviewPage({
           Preview SOW
         </h1>
         <div className="flex items-center gap-3">
-          <Link href={`/${projectId}`}>
+          <Link href={`/proposals/${id}`}>
             <Button variant="outline">Back to Editor</Button>
           </Link>
           <Button>Export PDF</Button>
